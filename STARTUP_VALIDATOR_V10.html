@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURORA V10 Homeostatic Ethical Startup Idea Validation Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* V7 AURORA OMNISCIENT GREEN (Minimalist UI + Deep Inputs) */
+:root {
+  --bg: #010805;
+  --accent: #10B981;
+  --accent-2: #A7F3D0;
+  --accent-glow: rgba(16, 185, 129, 0.15);
+  --surface: rgba(4, 20, 14, 0.4);
+  --border: rgba(16, 185, 129, 0.2);
+  --text: #ECFDF5;
+  --text-muted: #6EE7B7;
+  --card-shadow: 0 20px 40px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.02);
+}
+* { box-sizing: border-box; }
+body { 
+    background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; 
+    display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; margin: 0; overflow-x: hidden; 
+    padding: clamp(20px, 4vw, 60px) clamp(10px, 2vw, 20px);
+}
+
+#orb1 { position: fixed; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 60%); top: -20vw; right: -20vw; filter: blur(100px); pointer-events: none; z-index: 0; animation: breathe 15s infinite alternate;}
+#orb2 { position: fixed; width: 45vw; height: 45vw; background: radial-gradient(circle, rgba(52, 211, 153, 0.05) 0%, transparent 60%); bottom: -15vw; left: -15vw; filter: blur(80px); pointer-events: none; z-index: 0; animation: breathe 10s infinite alternate-reverse;}
+@keyframes breathe { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.1) translate(-30px, 30px); opacity: 1; } }
+
+.container { 
+    position: relative; z-index: 10; width: 100%; max-width: 1000px; 
+    background: var(--surface); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); 
+    border: 1px solid var(--border); border-radius: 20px; padding: clamp(24px, 5vw, 60px); margin: 0 auto;
+    box-shadow: var(--card-shadow); 
+}
+
+/* THIN STYLISH AURORA TYPESETTING */
+h1 { font-family: 'Outfit', sans-serif; font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 300; letter-spacing: 12px; margin-bottom: 8px; color: #fff; text-shadow: 0 0 20px var(--accent-glow); text-align:center;}
+p.subtitle { color: var(--accent); font-family:'Outfit', sans-serif; font-size: 1.1rem; font-weight:300; letter-spacing:2px; display: flex; align-items: center; justify-content:center; gap: 8px; margin-bottom:12px; text-transform:uppercase; text-align:center;}
+p.sub-subtitle { text-align:center; color: var(--text-muted); font-size: 0.95rem; font-weight: 300; max-width:700px; margin:0 auto 50px auto; line-height:1.6; opacity:0.8;}
+
+.human-form { display:flex; flex-direction:column; gap:24px; }
+.human-block { background: rgba(0,0,0,0.25); padding: 30px; border-radius: 12px; border: 1px solid rgba(16,185,129,0.05); display: flex; flex-direction: column; height: 100%; }
+.human-block label { display: block; font-family:'JetBrains Mono', monospace; font-weight: 400; font-size: 0.85rem; letter-spacing:1.5px; color: var(--accent); margin-bottom: 6px; text-transform:uppercase;}
+.human-block p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0; margin-top: 0; line-height:1.5; font-weight:300; flex-grow: 1;}
+
+.human-block input, .human-block textarea { 
+    margin-top: 16px; width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(16,185,129,0.2); border-radius: 8px;
+    padding: 18px; color: #fff; font-family: 'Space Grotesk', sans-serif; 
+    font-size: 0.95rem; font-weight:300; line-height: 1.6; transition: all 0.3s ease; outline: none; resize: vertical; min-height: 50px;
+}
+.human-block input::placeholder, .human-block textarea::placeholder { color: rgba(236,253,245,0.2); }
+.human-block input:focus, .human-block textarea:focus { border-color: var(--accent-2); background: rgba(0,0,0,0.6); box-shadow: 0 0 20px var(--accent-glow); }
+
+.responsive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(20px, 3vw, 30px); }
+
+/* The AI Key input */
+.api-key-block { margin-top:12px; padding:24px; background:rgba(16,185,129,0.05); border:1px dashed rgba(16,185,129,0.3); border-radius:12px; display:flex; flex-direction:column; gap:16px; }
+.api-key-block input { width:100%; background:rgba(0,0,0,0.5); border:1px solid rgba(16,185,129,0.2); padding:16px; border-radius:6px; color:#fff; font-family:'JetBrains Mono'; font-size:1.1rem;}
+.api-link { font-size:0.9rem; color:var(--text-muted); text-decoration:none; border-bottom:1px solid rgba(110,231,183,0.3); transition:0.3s;}
+.api-link:hover { color:#fff; }
+
+button.spawn-btn { 
+    width: 100%; background: var(--accent); color: #010805; 
+    padding: 24px; font-size: 1.2rem; font-family:'Space Grotesk', sans-serif; font-weight: 600; border-radius: 8px; border:none; cursor: pointer; 
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); text-transform: uppercase; letter-spacing: 4px; 
+    margin-top: 30px; box-shadow: 0 10px 30px rgba(16,185,129,0.15);
+}
+button.spawn-btn:hover { background: var(--accent-2); box-shadow: 0 15px 40px rgba(16,185,129,0.3); transform:translateY(-2px); }
+
+#terminal { display: none; font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: #10B981; height: 280px; padding: 24px; background: rgba(0,0,0,0.8); border-radius: 12px; border: 1px solid var(--border); overflow-y: auto; margin-top:24px; box-shadow:inset 0 10px 20px rgba(0,0,0,0.5);}
+.term-line { margin-bottom: 12px; opacity: 0; animation: typeIn 0.1s forwards; font-weight:400; text-shadow: 0 0 5px rgba(16,211,153,0.3); position:relative; padding-left:20px;}
+.term-line::before { content:'>'; position:absolute; left:0; color:#047857;}
+@keyframes typeIn { to { opacity: 1; } }
+
+#error-msg { color: #EC4899; display:none; margin-top:20px; font-family:'JetBrains Mono', monospace; text-align:center; font-weight:400; font-size:0.95rem; line-height:1.6; padding:20px; background:rgba(236,72,153,0.08); border-radius:8px;}
+
+/* DASHBOARD */
+#dashboard { display: none; margin-top: 24px; opacity: 0; transition: opacity 0.8s ease; }
+.dash-grid { margin-bottom: 40px; }
+
+.card { background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 16px; padding: clamp(24px, 4vw, 36px); box-shadow: var(--card-shadow);}
+.card h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid rgba(16,185,129,0.1); padding-bottom: 12px; margin-top: 0; margin-bottom: 24px; font-weight:400;}
+
+.scan-text { font-size:1.1rem; line-height:1.7; font-weight:300; color:#A7F3D0; margin-bottom:20px;}
+.price-tier { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid rgba(16,185,129,0.1); padding-bottom:12px; margin-bottom:16px;}
+.price-name { font-size:1.2rem; color:#fff; }
+.price-val { font-family:'JetBrains Mono'; color:var(--accent); font-size:1.2rem;}
+.price-roi { font-size:0.9rem; color:var(--text-muted); margin-top:8px;}
+
+/* SIMULATED OBJECTION CHAT */
+.chat-module { background: rgba(0,0,0,0.4); border: 1px solid rgba(52,211,153,0.3); border-radius: 16px; padding: 30px; margin-top: 30px; }
+.objection-text { font-style:italic; border-left:3px solid #EC4899; padding-left:20px; color:#FBCFE8; font-size:1.15rem; line-height:1.7; font-weight:300;}
+
+/* SPAWN WORLD ACTION */
+.spawn-world-action {
+    background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(4,18,13,0.95));
+    border: 1px solid var(--accent); border-radius: 16px; padding: 60px 20px; text-align: center; margin-top:40px;
+}
+.spawn-world-action h2 { font-family:'Outfit'; font-weight:300; font-size: clamp(2rem, 4vw, 3rem); margin-top:0; margin-bottom:20px; color:#fff; letter-spacing:2px;}
+.world-btn { background:var(--bg); color:var(--accent-2); border:1px solid var(--accent); padding:16px 32px; font-family:'JetBrains Mono'; font-size:1rem; font-weight:400; border-radius:8px; cursor:pointer; text-transform:uppercase; letter-spacing:2px; transition:0.3s; box-shadow: 0 10px 30px rgba(16,185,129,0.1);}
+.world-btn:hover { background:var(--accent); color:#010805; box-shadow: 0 15px 40px rgba(16,185,129,0.3); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(16,185,129,0.3); border-radius: 10px; }
+</style>
+</head>
+<body>
+<div id="orb1"></div>
+<div id="orb2"></div>
+
+<div class="container" id="main-container">
+    <h1>AURORA V10</h1>
+    <p class="subtitle">Homeostatic Ethical Startup Idea Validation Engine</p>
+    <p class="sub-subtitle">Taking into consideration the personal, communal, financial, ecological, past, present and future.</p>
+    
+    <div id="input-view">
+        <div class="human-form">
+            <div class="responsive-grid">
+                <div class="human-block">
+                    <label>1. Startup Idea</label>
+                    <p>Briefly describe the product, system, or app.</p>
+                    <textarea id="idea" rows="4" placeholder="e.g. A peer-to-peer mentoring gateway"></textarea>
+                </div>
+                
+                <div class="human-block">
+                    <label>2. Target Customer</label>
+                    <p>Who is the exact demographic utilizing this?</p>
+                    <textarea id="customer" rows="4" placeholder="e.g. Gen-Z remote workers"></textarea>
+                </div>
+            </div>
+
+            <!-- THE DEEP SYSTEMIC QUESTIONS RE-INTEGRATED -->
+            <div class="human-block">
+                <label>3. WHAT is the core systemic friction?</label>
+                <p>Define the macro-level anomaly (e.g. Climate change angst, network isolation).</p>
+                <textarea id="what" rows="4" placeholder="The biological/structural decay of..."></textarea>
+            </div>
+            
+            <div class="responsive-grid">
+                <div class="human-block">
+                    <label>4. WHAT is the psychological vulnerability?</label>
+                    <p>Identify the exact emotional, behavioral, or communal state being addressed.</p>
+                    <textarea id="who" rows="4" placeholder="e.g. Chronic executive dysfunction and structural isolation..."></textarea>
+                </div>
+
+                <div class="human-block">
+                    <label>5. WITH WHAT mechanisms?</label>
+                    <p>The precise architectural, digital, or physical tools or novel solutions being created.</p>
+                    <textarea id="tools" rows="4" placeholder="e.g. Localized physical nodes"></textarea>
+                </div>
+            </div>
+            
+            <div class="human-block">
+                <label>6. HOW does this shift the trajectory?</label>
+                <p>Map the systemic resolution pathway.</p>
+                <textarea id="how" rows="4" placeholder="By identifying specific networks..."></textarea>
+            </div>
+
+            <div class="human-block">
+                <label>7. WHAT is the dimensional Return (ROI)?</label>
+                <p>You must ask enough to let the AI push further. Track financial, psychological, and ecological returns.</p>
+                <textarea id="roi" rows="4" placeholder="e.g. Return to baseline resilience and profit parity..."></textarea>
+            </div>
+
+            <div class="api-key-block">
+                <label style="color:var(--accent); font-size:0.85rem; font-family:'JetBrains Mono'; text-transform:uppercase; letter-spacing:2px; margin-bottom:0;">GEMINI NEURAL LINK (REQUIRED API KEY)</label>
+                <p style="color:var(--text-muted); font-size:0.95rem; margin:0; line-height:1.5;">To execute true intelligence scanning, you must provide your free Gemini API key. Google completely waives the cost of the standard LLM tier for development.</p>
+                <input type="password" id="api_key" placeholder="Paste your Gemini AI Platform Key here...">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-link">Get a Free Google AI Studio Key in 10 seconds &rarr;</a>
+            </div>
+        </div>
+
+        <button class="spawn-btn" onclick="startValidation()">Commence Omniscient Scan</button>
+        <div id="error-msg">ERR: Failed to connect to local API on port 8080.</div>
+    </div>
+
+    <div id="terminal"></div>
+
+    <div id="dashboard">
+        <div class="responsive-grid dash-grid">
+            <div class="card">
+                <h3>True Market Analysis</h3>
+                <div class="scan-text" id="res-market">...</div>
+            </div>
+
+            <div class="card">
+                <h3>Competitor Scan</h3>
+                <div id="res-competitors"></div>
+            </div>
+            
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>Potential Pricing Matrix</h3>
+                <div class="responsive-grid" id="res-pricing"></div>
+            </div>
+        </div>
+        
+        <div class="chat-module">
+            <h3 style="font-family:'JetBrains Mono'; font-size:0.85rem; color:#EC4899; text-transform:uppercase; letter-spacing:2px; margin-top:0; margin-bottom:16px;">Simulated Customer Objection</h3>
+            <div class="objection-text" id="res-objection">...</div>
+        </div>
+
+        <div class="spawn-world-action">
+            <h2>The Interface is Ready.</h2>
+            <p style="color:var(--text-muted); font-size:1.1rem; margin-bottom:40px; max-width:600px; margin-left:auto; margin-right:auto; line-height:1.7;">Aurora's neural synthesis has generated an entirely bespoke, philosophical HTML wireframe for your exact parameters. Enter the synergistic world below.</p>
+            <button class="world-btn" onclick="openSpawnedSite()">SPAWN THE WWW SITE</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const termLines = [
+    "WAKING HOMEOSTATIC ENGINE...",
+    "ESTABLISHING NEURAL LINK TO DEEP GEMINI CLUSTER...",
+    "ANALYZING PERSONAL, COMMUNAL, AND ECOLOGICAL VECTORS...",
+    "CROSS-REFERENCING THE MECHANISMS & RETURNS...",
+    "MAPPING COMPETITOR ARCHITECTURES...",
+    "SYNTHESIZING FINANCIAL PRICING METRICS...",
+    "FABRICATING SYNERGISTIC BESPOKE WWW REALITY...",
+    "AWAITING DEPLOYMENT."
+];
+
+let globalPayload = null;
+
+async function startValidation() {
+    // Collect all V7 Omniscient Data
+    const idea = document.getElementById('idea').value;
+    const customer = document.getElementById('customer').value;
+    const what = document.getElementById('what').value;
+    const who = document.getElementById('who').value;
+    const tools = document.getElementById('tools').value;
+    const how = document.getElementById('how').value;
+    const roi = document.getElementById('roi').value;
+    const api_key = document.getElementById('api_key').value;
+    const errorMsg = document.getElementById('error-msg');
+    
+    // Hard blocks
+    if (!idea || !customer || !what || !who || !how || !tools || !roi) { alert("Please complete all fields to ensure omniscient accuracy."); return; }
+    if (!api_key) { alert("Gemini API Key is strictly required to execute the LLM synthesis. Click the link to get one for free."); return; }
+
+    errorMsg.style.display = 'none';
+    document.getElementById('input-view').style.display = 'none';
+    
+    const term = document.getElementById('terminal');
+    term.style.display = 'block';
+    
+    let i = 0;
+    const interval = setInterval(() => {
+        if(i < termLines.length - 2) {
+            let div = document.createElement('div');
+            div.className = 'term-line';
+            div.innerText = termLines[i++];
+            term.appendChild(div);
+            term.scrollTop = term.scrollHeight;
+        }
+    }, 600);
+
+    // CALL THE REAL LLM AI SESSION (With all dimensions!)
+    try {
+        let response = await fetch('http://localhost:8080/api/validate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idea, customer, what, who, tools, how, roi, api_key })
+        });
+        
+        let data = await response.json();
+        
+        if (!response.ok) {
+            clearInterval(interval);
+            throw new Error(data.error || "Server completely dropped the request.");
+        }
+        
+        globalPayload = data;
+        
+        clearInterval(interval);
+        while(i < termLines.length) {
+            let div = document.createElement('div');
+            div.className = 'term-line';
+            div.innerText = termLines[i++];
+            term.appendChild(div);
+        }
+        term.scrollTop = term.scrollHeight;
+        
+        setTimeout(() => {
+            populateDashboard(globalPayload);
+            showDashboard();
+        }, 1200);
+        
+    } catch(err) {
+        clearInterval(interval);
+        console.error(err);
+        errorMsg.innerText = err.message;
+        errorMsg.style.display = 'block';
+        term.style.display = 'none';
+        document.getElementById('input-view').style.display = 'block';
+    }
+}
+
+function populateDashboard(payload) {
+    document.getElementById('res-market').innerText = payload.market_analysis;
+    
+    let compsHTML = '';
+    payload.competitor_scan.forEach((c) => {
+        compsHTML += `<div style="margin-bottom:16px;">
+            <div style="font-weight:600; color:#fff; font-size:1.1rem; margin-bottom:4px;">${c.name}</div>
+            <div style="color:var(--text-muted); font-size:0.95rem; line-height:1.5;">${c.weakness}</div>
+        </div>`;
+    });
+    document.getElementById('res-competitors').innerHTML = compsHTML;
+
+    let priceHTML = '';
+    payload.potential_pricing.forEach((p) => {
+        priceHTML += `<div>
+            <div class="price-tier">
+                <div class="price-name">${p.tier}</div>
+                <div class="price-val">${p.price}</div>
+            </div>
+            <div class="price-roi">${p.roi}</div>
+        </div>`;
+    });
+    document.getElementById('res-pricing').innerHTML = priceHTML;
+    
+    document.getElementById('res-objection').innerText = payload.simulated_objection;
+}
+
+function showDashboard() {
+    document.getElementById('terminal').style.display = 'none';
+    const dash = document.getElementById('dashboard');
+    dash.style.display = 'block';
+    void dash.offsetWidth; 
+    dash.style.opacity = '1';
+}
+
+function openSpawnedSite() {
+    if(!globalPayload) return;
+    if(globalPayload.reality_url) {
+        // Specifying window dimensions forces modern browsers to birth a standalone window instead of a tab
+        window.open(globalPayload.reality_url, "_blank", "width=1440,height=900,noopener,noreferrer");
+    } else if(globalPayload.spawn_html) {
+        const win = window.open("", "_blank", "width=1440,height=900,noopener,noreferrer");
+        win.document.write(globalPayload.spawn_html);
+        win.document.close();
+    }
+}
+</script>
+</body>
+</html>
